@@ -81,7 +81,8 @@ El repo es la fuente, pero el despliegue en vivo NO es automático todavía:
 python3 ~/workspace/la-reviu-deploy.py
 ```
 El script copia `index.html`, `logo-reviu.svg`, `julio-reviu.mp4`,
-`julio-reviu.webp`, `julio-reviu.webm`, `site.webmanifest` e iconos a un
+`julio-reviu.webp`, `julio-reviu.webm`, `site.webmanifest`, iconos y los
+videos/pósters de `videos/` (lista `FILES` explícita en el script) a un
 directorio de staging y despliega con
 `npx wrangler pages deploy <dir> --project-name la-reviu --commit-dirty=true`.
 
@@ -116,10 +117,20 @@ fuente cuando responde.
 
 ## Primera reseña real
 
-No hay ninguna todavía: las tarjetas actuales son inspiración (Unsplash).
-El modelo está en `reviews-schema.json` y lo que falta de Julio en
-`PRIMERA-RESENA-PENDIENTE.md`. Cuando llegue el material, la reseña se crea
-en `/admin` (Contenidos) con estado Publicado.
+Publicada el 2026-12-15: **Pecado SLW** (hamburguesas smash, Allende 256,
+zona centro, Saltillo), espejada desde Instagram/Facebook con la misma
+calidad, sin recomprimir; también el intro «¿Qué negocio debo reseñar
+ahora?» (2026-12-08). El modelo y el registro están en
+`reviews-schema.json`.
+
+## Espejo de videos de redes
+
+Regla de Julio (2026-12-15): cada video que suba a Instagram, TikTok o
+Facebook de La Reviú se sube igual, con la misma calidad, al sitio.
+Procedimiento completo (dónde mirar, descarga, mux sin re-encode, D1,
+deploy y verificación) en `docs/ESPEJO-VIDEOS.md`. Los videos viven en
+`videos/` (VP9 1080 `-1080.mp4` + respaldo h264 720 + póster `.jpg`) y se
+reproducen en las tarjetas de Revius con controles, sin autoplay.
 
 ## Video del hero
 
